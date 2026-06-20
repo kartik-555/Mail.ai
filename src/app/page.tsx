@@ -1,66 +1,56 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import { auth, signIn } from "@/auth";
+import { MailClient } from "@/components/MailClient";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+export default async function Home() {
+  const session = await auth();
+
+  if (!session) {
+    return (
+      <main style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100vh',
+        backgroundColor: '#0f1115',
+        color: '#fff',
+        fontFamily: 'var(--font-geist-sans), sans-serif'
+      }}>
+        <div style={{
+          background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+          width: '60px',
+          height: '60px',
+          borderRadius: '16px',
+          marginBottom: '24px'
+        }}></div>
+        <h1 style={{ fontSize: '2.5rem', marginBottom: '12px', fontWeight: 600 }}>Mail.ai</h1>
+        <p style={{ color: '#94a3b8', marginBottom: '40px', fontSize: '1.1rem' }}>AI-Powered Mail Application</p>
+        
+        <form
+          action={async () => {
+            "use server"
+            await signIn("google")
+          }}
+        >
+          <button type="submit" style={{
+            background: '#fff',
+            color: '#0f1115',
+            border: 'none',
+            padding: '12px 24px',
+            borderRadius: '12px',
+            fontSize: '1rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+            boxShadow: '0 4px 14px rgba(255, 255, 255, 0.1)',
+            transition: 'transform 0.2s'
+          }}>
+            Sign in with Google
+          </button>
+        </form>
       </main>
-    </div>
-  );
+    );
+  }
+
+  return <MailClient />;
 }
